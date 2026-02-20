@@ -6,8 +6,9 @@
 <a href="{{ route('contacts.create') }}">Criar Novo contato</a>
 @endauth
 
-<table border="1">
+<table border="1" class="table table-striped">
     <thead>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <tr>
             <th>ID</th>
             <th>Nome</th>
@@ -35,14 +36,14 @@
                     @endif
                 </td>
                 <td>
-                    <a href="{{ route('contacts.show', $contact->id) }}">Ver Detalhes</a>
+                    <a href="{{ route('contacts.show', $contact->id) }}" class="btn btn-secondary">Ver Detalhes</a>
 
                
-                    <a href="{{ route('contacts.edit', $contact->id) }}">Editar</a>
+                    <a href="{{ route('contacts.edit', $contact->id) }}" class="btn btn-primary">Editar</a>
                     <form action="{{ route('contacts.destroy', $contact->id) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('Tem certeza que deseja deletar este contato?')">Deletar</button>
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja deletar este contato?')">Deletar</button>
                     </form>
 
                     @if ($contact->trashed())
@@ -59,4 +60,4 @@
     </tbody>
 </table>
 
-<button onclick="history.back()">Voltar</button>
+<button type="button" class="btn btn-warning" onclick="history.back()">Voltar</button>
